@@ -1,0 +1,97 @@
+@layer base {
+  .searchCard {
+    background-color: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-6);
+    box-shadow: var(--shadow-md);
+  }
+
+  .labelWithHelp {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-3);
+  }
+
+  .helpLink {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-2);
+    padding: var(--spacing-1) var(--spacing-2);
+    font-size: 0.75rem;
+    color: var(--primary);
+    text-decoration: none;
+    border-radius: var(--radius-sm);
+    transition:
+      color var(--animation-duration-fast) ease,
+      background-color var(--animation-duration-fast) ease;
+    white-space: nowrap;
+  }
+
+  .helpLink:hover {
+    text-decoration: underline;
+    color: color-mix(in srgb, var(--primary), black 10%);
+  }
+
+  .helpLink:active {
+    color: color-mix(in srgb, var(--primary), black 15%);
+  }
+
+  .helpLink:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+
+  .helpLink svg {
+    flex-shrink: 0;
+  }
+
+  .formGrid {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr auto;
+    gap: var(--spacing-4);
+    align-items: flex-start;
+  }
+
+  .fullWidthItem {
+    grid-column: 1 / -1;
+    margin-bottom: 0;
+  }
+
+  .formItem {
+    margin-bottom: 0;
+  }
+
+  .locationGroup {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: var(--spacing-4);
+  }
+
+  .buttonWrapper {
+    display: flex;
+    align-items: flex-end;
+    height: 100%;
+    padding-top: 1.75rem; /* Align with inputs visually */
+  }
+
+  .searchButton {
+    width: 100%;
+    min-width: 120px;
+  }
+
+  @media (max-width: 768px) {
+    .formGrid {
+      grid-template-columns: 1fr;
+    }
+
+    .locationGroup {
+      grid-template-columns: 1fr;
+    }
+
+    .buttonWrapper {
+      padding-top: 0;
+    }
+  }
+}

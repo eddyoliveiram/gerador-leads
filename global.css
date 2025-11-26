@@ -1,0 +1,158 @@
+@import url(https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap);
+@import url(https://fonts.googleapis.com/css2?family=Space+Grotesk:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap);
+@import url(https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap);
+@import url(https://fonts.googleapis.com/css2?family=Caveat:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap);
+:root {
+  /* Content layers */
+  --z-content-low: 10; /* Minor elevated content */
+  --z-content: 20; /* Standard elevated content */
+  --z-content-high: 30; /* Important content that needs prominence */
+
+  /* Navigation layers */
+  --z-nav-low: 100; /* Secondary navigation components */
+  --z-nav: 200; /* Primary navigation bars */
+  --z-nav-sticky: 300; /* Sticky navigation elements */
+
+  /* Overlay layers */
+  --z-overlay: 400;
+
+  --z-spotlight: 1000; /* Tutorial spotlights/guided help */
+
+  /* System layers */
+  --z-critical: 2000; /* Critical system notifications */
+
+  /* spacing */
+  --spacing-1: 0.25rem;
+  --spacing-2: 0.5rem;
+  --spacing-3: 0.75rem;
+  --spacing-4: 1rem;
+  --spacing-5: 1.25rem;
+  --spacing-6: 1.5rem;
+  --spacing-7: 1.75rem;
+  --spacing-8: 2rem;
+  --spacing-10: 2.5rem;
+  --spacing-12: 3rem;
+  --spacing-16: 4rem;
+}
+
+:root {
+  /* Light Mode */
+  --background: hsl(210 40% 98%);
+  --foreground: hsl(222 47% 11%);
+
+  --surface: hsl(0 0% 100%);
+  --surface-foreground: hsl(222 47% 11%);
+  
+  --sidebar: hsl(210 40% 96%);
+  --sidebar-foreground: hsl(215 25% 27%);
+
+  --card: hsl(0 0% 100%);
+  --card-foreground: hsl(222 47% 11%);
+
+  --popup: hsl(0 0% 100%);
+  --popup-foreground: hsl(222 47% 11%);
+
+  /* Electric Blue Primary */
+  --primary: hsl(221 83% 53%);
+  --primary-foreground: hsl(210 40% 98%);
+
+  /* Deep Indigo Secondary */
+  --secondary: hsl(226 70% 55%);
+  --secondary-foreground: hsl(210 40% 98%);
+
+  --accent: hsl(210 40% 96%);
+  --accent-foreground: hsl(222 47% 11%);
+
+  --muted: hsl(210 40% 96%);
+  --muted-foreground: hsl(215 16% 47%);
+
+  --success: hsl(142 71% 45%);
+  --success-foreground: hsl(0 0% 100%);
+
+  --error: hsl(0 84% 60%);
+  --error-foreground: hsl(0 0% 100%);
+
+  --warning: hsl(38 92% 50%);
+  --warning-foreground: hsl(0 0% 100%);
+
+  --info: hsl(199 89% 48%);
+  --info-foreground: hsl(0 0% 100%);
+  --info-hover: hsl(199 89% 40%);
+  --info-active: hsl(199 89% 35%);
+
+  --border: hsl(214 32% 91%);
+
+  /* Font Families */
+  --font-family-base: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-family-heading: 'Space Grotesk', sans-serif;
+  --font-family-monospace: 'JetBrains Mono', monospace;
+  --font-family-cursive: 'Caveat', cursive;
+
+  /* Border Radius - Tight and Technical */
+  --radius-sm: 2px;
+  --radius: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-full: 9999px;
+
+  /* Shadows - Very subtle, mostly relying on borders */
+  --shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  --shadow-focus: 0 0 0 2px hsl(221 83% 53% / 0.2);
+
+  /* Animation */
+  --animation-duration-fast: 150ms;
+  --animation-duration-normal: 250ms;
+  --animation-duration-slow: 400ms;
+
+  /* Chart colors */
+  --chart-color-1: hsl(221 83% 53%);
+  --chart-color-2: hsl(199 89% 48%);
+  --chart-color-3: hsl(142 71% 45%);
+  --chart-color-4: hsl(38 92% 50%);
+  --chart-color-5: hsl(262 83% 58%);
+}
+
+.dark {
+  --background: hsl(222 47% 11%);
+  --foreground: hsl(210 40% 98%);
+
+  --surface: hsl(217 33% 17%);
+  --surface-foreground: hsl(210 40% 98%);
+
+  --sidebar: hsl(220 35% 14%);
+  --sidebar-foreground: hsl(213 27% 84%);
+
+  --card: hsl(217 33% 17%);
+  --card-foreground: hsl(210 40% 98%);
+
+  --popup: hsl(217 33% 17%);
+  --popup-foreground: hsl(210 40% 98%);
+
+  --primary: hsl(217 91% 60%);
+  --primary-foreground: hsl(222 47% 11%);
+
+  --secondary: hsl(226 70% 65%);
+  --secondary-foreground: hsl(222 47% 11%);
+
+  --accent: hsl(217 33% 22%);
+  --accent-foreground: hsl(210 40% 98%);
+
+  --muted: hsl(217 33% 20%);
+  --muted-foreground: hsl(215 20% 65%);
+
+  --success: hsl(142 71% 45%);
+  --success-foreground: hsl(0 0% 100%);
+
+  --error: hsl(0 84% 60%);
+  --error-foreground: hsl(0 0% 100%);
+
+  --warning: hsl(38 92% 50%);
+  --warning-foreground: hsl(0 0% 100%);
+
+  --info: hsl(199 89% 48%);
+  --info-foreground: hsl(0 0% 100%);
+
+  --border: hsl(217 33% 22%);
+}

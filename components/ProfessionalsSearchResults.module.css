@@ -1,0 +1,220 @@
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+@layer base {
+  .container {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-4);
+  }
+
+  .header {
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  .resultsCount {
+    color: var(--muted-foreground);
+    font-size: 0.875rem;
+    margin: 0;
+  }
+
+  .resultsGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: var(--spacing-4);
+  }
+
+  .card {
+    background-color: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: var(--spacing-5);
+    transition:
+      box-shadow var(--animation-duration-normal) ease,
+      transform var(--animation-duration-fast) ease;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-4);
+  }
+
+  .card:hover {
+    box-shadow: var(--shadow-md);
+    border-color: color-mix(in srgb, var(--primary) 30%, transparent);
+  }
+
+  .cardHeader {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-2);
+    border-bottom: 1px solid var(--border);
+    padding-bottom: var(--spacing-3);
+  }
+
+  .cardTitle {
+    font-family: var(--font-family-heading);
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--card-foreground);
+    margin: 0;
+    line-height: 1.4;
+  }
+
+  .cardBody {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-3);
+  }
+
+  .infoRow {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--spacing-3);
+    font-size: 0.9375rem;
+    color: var(--muted-foreground);
+    line-height: 1.5;
+  }
+
+  .phoneRow {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-3);
+    justify-content: space-between;
+  }
+
+  .whatsappButton {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-2);
+    padding: var(--spacing-2) var(--spacing-4);
+    border-radius: var(--radius-md);
+    background-color: #25d366;
+    color: hsl(0 0% 100%);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.875rem;
+    transition:
+      background-color var(--animation-duration-normal) ease,
+      box-shadow var(--animation-duration-normal) ease;
+    flex-shrink: 0;
+  }
+
+  .whatsappButton:hover {
+    background-color: #1ea853;
+  }
+
+  .whatsappButton:active {
+    background-color: #1a8d45;
+  }
+
+  .whatsappButton:focus-visible {
+    outline: none;
+    box-shadow:
+      0 0 0 2px var(--background),
+      0 0 0 4px #25d366;
+  }
+
+  .infoIcon {
+    flex-shrink: 0;
+    margin-top: 0.125rem;
+    color: var(--primary);
+  }
+
+  .websiteLink {
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 500;
+  }
+
+  .websiteLink:hover {
+    text-decoration: underline;
+  }
+
+  .noWebsiteInfo {
+    display: flex;
+    gap: var(--spacing-2);
+    align-items: flex-start;
+    font-size: 0.8125rem;
+    color: var(--info-foreground);
+    background-color: var(--info);
+    padding: var(--spacing-3);
+    border-radius: var(--radius);
+    margin-top: var(--spacing-2);
+    line-height: 1.4;
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  .noWebsiteInfo svg {
+    flex-shrink: 0;
+    margin-top: 0.125rem;
+  }
+
+  .proBadge {
+    margin-left: auto;
+  }
+
+  /* States */
+  .cardSkeleton {
+    background-color: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: var(--spacing-5);
+    height: 180px;
+  }
+
+  .emptyState,
+  .errorState {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: var(--spacing-12);
+    color: var(--muted-foreground);
+    background-color: var(--muted);
+    border-radius: var(--radius-lg);
+    gap: var(--spacing-2);
+  }
+
+  .errorState {
+    color: var(--error);
+    background-color: color-mix(in srgb, var(--error) 5%, transparent);
+  }
+
+  .emptyState h3,
+  .errorState h3 {
+    font-family: var(--font-family-heading);
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin: var(--spacing-2) 0 0 0;
+    color: var(--foreground);
+  }
+
+  /* Pagination */
+  .pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-4);
+    margin-top: var(--spacing-6);
+    padding-top: var(--spacing-6);
+    border-top: 1px solid var(--border);
+  }
+
+  .pageIndicator {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--muted-foreground);
+  }
+
+  .pageButton {
+    min-width: 8rem;
+  }
+}
